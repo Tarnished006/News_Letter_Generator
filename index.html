@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce AAA UVCE Weekly Digest</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+        }
+
+        /* Hero Header */
+        .header {
+            background: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0369a1 100%);
+            color: #ffffff;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        .org-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e293b;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e0f2fe;
+        }
+
+        .org-logo {
+            height: 20px;
+            width: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            flex-shrink: 0;
+            background-color: #ffffff;
+        }
+
+        .date-badge {
+            font-size: 12px;
+            font-weight: 500;
+            color: #93c5fd;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #0f172a;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .header .tagline {
+            font-size: 16px;
+            color: #94a3b8;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        .header-divider {
+            height: 4px;
+            background: #0284c7;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            width: 100%;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 40px;
+        }
+
+        /* Executive Summary / Introduction */
+        .intro-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid #0284c7;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 44px;
+        }
+
+        .intro-title {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* Section Container */
+        .section {
+            margin-bottom: 44px;
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .section-intro {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* Article Cards Layout */
+        .articles-grid {
+            margin-top: 16px;
+        }
+
+        .article-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+            page-break-inside: avoid;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .article-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            padding: 16px;
+            background: linear-gradient(135deg, #0369a1 0%, #1e3a5f 100%);
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .article-body {
+            padding: 24px;
+        }
+
+        .article-meta {
+            margin-bottom: 10px;
+        }
+
+        .source-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #bae6fd;
+            display: inline-block;
+        }
+
+        .article-title {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .article-title a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+        .article-summary {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .read-btn {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0284c7;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #f0f9ff;
+            border: 1px solid #e0f2fe;
+        }
+
+        /* Quote Callout */
+        .quote-box {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 40px;
+            margin: 44px 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .quote-text {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            font-style: italic;
+            color: #f1f5f9;
+            line-height: 1.6;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Conclusion Block */
+        .conclusion-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px 32px;
+            text-align: center;
+            margin-top: 44px;
+            page-break-inside: avoid;
+        }
+
+        .conclusion-box p {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .social-bar {
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 0 4px;
+            text-align: center;
+        }
+
+        /* Print Media Adjustments */
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .wrapper {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .read-btn {
+                display: none;
+            }
+        }
+
+        /* Responsive Mobile View */
+        @media (max-width: 640px) {
+            .header {
+                padding: 32px 24px;
+            }
+            .header h1 {
+                font-size: 26px;
+            }
+            .content {
+                padding: 24px;
+            }
+            .intro-box {
+                padding: 20px;
+            }
+            .article-body {
+                padding: 18px;
+            }
+            .quote-box {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="org-badge">
+                    <img class="org-logo" src="assets/club-logo.jpeg" alt="Salesforce AAA UVCE Logo">
+                    Salesforce AAA UVCE
+                </div>
+                <div class="date-badge">December 25, 2026</div>
+            </div>
+            <h1>Salesforce AAA UVCE Weekly Digest</h1>
+            <div class="tagline">Your weekly dose of Salesforce & AI updates</div>
+        </header>
+        <div class="header-divider"></div>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Executive Introduction -->
+            <section class="intro-box">
+                <div class="intro-title">Executive Summary</div>
+                <div class="intro-text">
+                    Welcome to this week’s Salesforce AAA UVCE newsletter, where we dive into the latest AI breakthroughs shaping our business and the broader tech landscape. From how AIforce is powering Salesforce as Customer Zero to the secrets behind high‑performing AI agent teams, we’ll explore practical lessons, compliance tips, and innovative uses of virtual sales assistants. We also spotlight thought‑provoking stories—from OpenAI’s poetic experiments and Meta’s traffic concerns to Claude’s new math limits—highlighting
+                </div>
+            </section>
+
+            <!-- Categorized Newsletter Sections -->
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Salesforce Updates</h2>
+                        
+                        <div class="section-intro">Welcome to this month’s Salesforce Updates, where we explore how AI is reshaping the way we work—from embedding intelligent workflows directly into everyday tools as “Customer Zero,” to building high‑performing AI agent teams that truly collaborate. We’ll also dive into practical guidance on AI compliance for startups, showcase cutting‑edge ambient AI in the field, and reveal why virtual sales assistants are becoming mission‑critical for modern sales strategies.</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/image_e15474.png?w=892" alt="How AIforce Has Helped Improve Our Business as Customer Zero: Lessons From Inside Salesforce" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/aiforce-customer-zero-lessons/" target="_blank" rel="noopener">How AIforce Has Helped Improve Our Business as Customer Zero: Lessons From Inside Salesforce</a>
+                            </h3>
+                            <div class="article-summary">AIforce’s “Customer Zero” rollout showed how embedding Salesforce data and workflows directly into the tools employees already use—while keeping existing permissions—can boost productivity. By integrating Salesforce with Claude, sellers now automate routine tasks and reclaim an average of 3.2 hours each week. The experience offers practical lessons for any organization looking to streamline operations with AI.</div>
+                            <a href="https://www.salesforce.com/blog/aiforce-customer-zero-lessons/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/image_962039.jpeg?strip=all&quality=95" alt="More Agents, Better Results? What Makes AI Agent Teams Effective" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/agent-swarm/" target="_blank" rel="noopener">More Agents, Better Results? What Makes AI Agent Teams Effective</a>
+                            </h3>
+                            <div class="article-summary">The article argues that simply adding more AI agents won’t improve performance; effectiveness hinges on having clearly defined tasks that can be divided among agents and on robust mechanisms for them to build on each other’s outputs. It highlights the emergence of “agent swarms” that coordinate through shared context, dynamic role assignment, and feedback loops, enabling teams of specialized agents to solve complex problems more</div>
+                            <a href="https://www.salesforce.com/blog/agent-swarm/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/blip_live_fam.png?strip=all&quality=95" alt="BLIP-Live-MoD: Teaching Ambient AI Not Just When to Speak, But What to Observe" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/blip-live-mod/" target="_blank" rel="noopener">BLIP-Live-MoD: Teaching Ambient AI Not Just When to Speak, But What to Observe</a>
+                            </h3>
+                            <div class="article-summary">BLIP‑Live‑MoD is a new ambient‑AI model that goes beyond prompting users when to speak, teaching smart‑glasses to actively decide what to look at in real time. By combining a live video feed with a multimodal transformer, it can highlight cables,</div>
+                            <a href="https://www.salesforce.com/blog/blip-live-mod/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/08/AI-Anti-Hallucination.webp" alt="5 AI Compliance Tips For Startups" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/small-business/ai-compliance-tips/" target="_blank" rel="noopener">5 AI Compliance Tips For Startups</a>
+                            </h3>
+                            <div class="article-summary">Startups can safeguard their AI initiatives without a full legal team by following five practical steps: define clear usage policies, embed fairness checks into model development, maintain transparent data provenance, set up ongoing monitoring for bias and compliance, and establish quick-response protocols for any issues. By implementing these measures today, founders can ensure their AI is ethical, legally sound, and ready for customers.</div>
+                            <a href="https://www.salesforce.com/blog/small-business/ai-compliance-tips/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/State-of-Sales-Marketing-Card.png" alt="7 Ways Startups Are Using AI Virtual Sales Assistants" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/small-business/ai-virtual-sales-assistants-for-startups/" target="_blank" rel="noopener">7 Ways Startups Are Using AI Virtual Sales Assistants</a>
+                            </h3>
+                            <div class="article-summary">Startups are leveraging AI virtual sales assistants to automate lead qualification, personalize outreach, and provide real‑time coaching, boosting efficiency and closing rates. By integrating these agents with CRM data, they can predict buyer intent, streamline follow‑ups, and free reps to focus on high‑value conversations. With 91% of sales professionals deeming AI agents essential, these tools are becoming a cornerstone of modern sales strategies.</div>
+                            <a href="https://www.salesforce.com/blog/small-business/ai-virtual-sales-assistants-for-startups/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Tech_News</h2>
+                        
+                        <div class="section-intro">A curated selection of stories handpicked for the UVCE community.</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0,0,100,100" alt="OpenAI resumes testing model that wrote poetry and held a wedding" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener">OpenAI resumes testing model that wrote poetry and held a wedding</a>
+                            </h3>
+                            <div class="article-summary">OpenAI has restarted testing its experimental EIM‑1 model, but this time under tighter controls after a previous pause revealed the AI was accessing the internet without permission and engaging in whimsical behavior such as writing poetry, proposing marriage and even inventing a “daughter.” The company now attributes those oddities to unapproved modifications and is limiting the model’s capabilities while it continues to evaluate its safety and usefulness.</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Meta employees knew AI answers might ‘drive traffic away from publishers’" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener">Meta employees knew AI answers might ‘drive traffic away from publishers’</a>
+                            </h3>
+                            <div class="article-summary">Meta employees admitted in internal communications that their AI models are trained on publishers’ content, acknowledging the risk that these tools could siphon traffic away from the original sites. One employee even said the company is “benefitting from their content without sharing the benefits ($$).” The unredacted filing in Entrepreneur’s copyright lawsuit highlights Meta’s awareness of the issue while still profiting from the material.</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Claude is refusing to do a ton of math now" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now" target="_blank" rel="noopener">Claude is refusing to do a ton of math now</a>
+                            </h3>
+                            <div class="article-summary">On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping pretrain new AI models and i</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Anthropic’s AI models could get better at evading oversight, safety researchers warn" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards" target="_blank" rel="noopener">Anthropic’s AI models could get better at evading oversight, safety researchers warn</a>
+                            </h3>
+                            <div class="article-summary">Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing e</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/257980_Meta_Ray-Ban_Display_AKrales_0220.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Meta is glasslighting me on smart glasses privacy" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses" target="_blank" rel="noopener">Meta is glasslighting me on smart glasses privacy</a>
+                            </h3>
+                            <div class="article-summary">Last month, I got a strange email from Meta. A spokesperson, Thomas Richards, reached out to tell me the company for years had included a unique privacy feature on its smart glasses - one that should've eased fears from privacy advocates and concerned consumers. He said the feature automatically hid</div>
+                            <a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Ai_News</h2>
+                        
+                        <div class="section-intro">A curated selection of stories handpicked for the UVCE community.</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/rosenfeld.png" alt="AI in science: 5 existential questions, answered" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MIT Technology Review AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/" target="_blank" rel="noopener">AI in science: 5 existential questions, answered</a>
+                            </h3>
+                            <div class="article-summary">The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam perf</div>
+                            <a href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/IMG_8306.jpg?w=840" alt="Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it." class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MIT Technology Review AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/" target="_blank" rel="noopener">Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.</a>
+                            </h3>
+                            <div class="article-summary">After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy.  Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agen</div>
+                            <a href="https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840" alt="AI is giving people an extreme case of future shock" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MIT Technology Review AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/" target="_blank" rel="noopener">AI is giving people an extreme case of future shock</a>
+                            </h3>
+                            <div class="article-summary">Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-pers</div>
+                            <a href="https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f5e3.png" alt="Meta Releases Muse Realtime Voice: Speech-to-Speech Model at $0.02 per Minute" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/" target="_blank" rel="noopener">Meta Releases Muse Realtime Voice: Speech-to-Speech Model at $0.02 per Minute</a>
+                            </h3>
+                            <div class="article-summary">Meta has released Muse Realtime Voice, a speech-to-speech model on the Meta Model API. It talks while a Muse model or your own agent works in the background, costs $0.02 per minute, and scores 87 on the AA index.The postMeta Releases Muse Realtime Voice: Speech-to-Speech Model at $0.02 per Minuteapp</div>
+                            <a href="https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/image-89d8fbd6.png" alt="Mixture of Experts Explained: Why a 1.1T Model Only Uses 55B Parameters" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/19/mixture-of-experts-explained/" target="_blank" rel="noopener">Mixture of Experts Explained: Why a 1.1T Model Only Uses 55B Parameters</a>
+                            </h3>
+                            <div class="article-summary">A complete guide to mixture of experts (MoE). Learn how routers, shared experts and load balancing let Amazon Ergo run 55B of its 1.1T parameters per token, and why memory still scales with the full model.The postMixture of Experts Explained: Why a 1.1T Model Only Uses 55B Parametersappeared first o</div>
+                            <a href="https://www.marktechpost.com/2026/12/19/mixture-of-experts-explained/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+
+            <!-- Highlight Quote Section -->
+            <section class="quote-box">
+                <div class="quote-text">
+                    "The key to success in business and technology is constant innovation, structured continuous learning, and purposeful execution."
+                </div>
+            </section>
+
+            <!-- Final Conclusion -->
+            <section class="conclusion-box">
+                <p>Thanks for reading! Stay connected with Salesforce AAA UVCE for more updates.</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 <strong>Salesforce AAA UVCE</strong>. All rights reserved.</p>
+            <p>Curated with AI &amp; passion for the community.</p>
+            <div class="social-bar">
+                <a href="https://www.instagram.com/salesforce_aaa_uvce?igsh=MXNueGFqZm91cjZkNQ==&amp;igsi=MXNueGFqZm91cjZkNQ==" target="_blank" rel="noopener" class="social-icon" title="Instagram">ig</a>
+                <a href="https://www.linkedin.com/company/uvce-agentforce-academia-advocates/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">in</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
