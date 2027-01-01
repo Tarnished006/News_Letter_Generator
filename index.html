@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce AAA UVCE Weekly Digest</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+        }
+
+        /* Hero Header */
+        .header {
+            background: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0369a1 100%);
+            color: #ffffff;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        .org-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e293b;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e0f2fe;
+        }
+
+        .org-logo {
+            height: 20px;
+            width: 20px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            flex-shrink: 0;
+            background-color: #ffffff;
+        }
+
+        .date-badge {
+            font-size: 12px;
+            font-weight: 500;
+            color: #93c5fd;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #0f172a;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .header .tagline {
+            font-size: 16px;
+            color: #94a3b8;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        .header-divider {
+            height: 4px;
+            background: #0284c7;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            width: 100%;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 40px;
+        }
+
+        /* Executive Summary / Introduction */
+        .intro-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid #0284c7;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 44px;
+        }
+
+        .intro-title {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* Section Container */
+        .section {
+            margin-bottom: 44px;
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .section-intro {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* Article Cards Layout */
+        .articles-grid {
+            margin-top: 16px;
+        }
+
+        .article-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+            page-break-inside: avoid;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .article-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            padding: 16px;
+            background: linear-gradient(135deg, #0369a1 0%, #1e3a5f 100%);
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .article-body {
+            padding: 24px;
+        }
+
+        .article-meta {
+            margin-bottom: 10px;
+        }
+
+        .source-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #bae6fd;
+            display: inline-block;
+        }
+
+        .article-title {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .article-title a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+        .article-summary {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .read-btn {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0284c7;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #f0f9ff;
+            border: 1px solid #e0f2fe;
+        }
+
+        /* Quote Callout */
+        .quote-box {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 40px;
+            margin: 44px 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .quote-text {
+            font-family: 'Outfit', 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            font-style: italic;
+            color: #f1f5f9;
+            line-height: 1.6;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Conclusion Block */
+        .conclusion-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px 32px;
+            text-align: center;
+            margin-top: 44px;
+            page-break-inside: avoid;
+        }
+
+        .conclusion-box p {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .social-bar {
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 0 4px;
+            text-align: center;
+        }
+
+        /* Print Media Adjustments */
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .wrapper {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .read-btn {
+                display: none;
+            }
+        }
+
+        /* Responsive Mobile View */
+        @media (max-width: 640px) {
+            .header {
+                padding: 32px 24px;
+            }
+            .header h1 {
+                font-size: 26px;
+            }
+            .content {
+                padding: 24px;
+            }
+            .intro-box {
+                padding: 20px;
+            }
+            .article-body {
+                padding: 18px;
+            }
+            .quote-box {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="org-badge">
+                    <img class="org-logo" src="assets/club-logo.jpeg" alt="Salesforce AAA UVCE Logo">
+                    Salesforce AAA UVCE
+                </div>
+                <div class="date-badge">January 01, 2027</div>
+            </div>
+            <h1>Salesforce AAA UVCE Weekly Digest</h1>
+            <div class="tagline">Your weekly dose of Salesforce & AI updates</div>
+        </header>
+        <div class="header-divider"></div>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Executive Introduction -->
+            <section class="intro-box">
+                <div class="intro-title">Executive Summary</div>
+                <div class="intro-text">
+                    Welcome to this week’s Salesforce AAA UVCE newsletter, where we blend practical insights with the latest buzz in tech and governance. From championing inclusive design through AI‑driven collaboration to modernizing government without a complete overhaul, we’ve got the strategies you need to stay ahead. We also dive into hands‑on tips for launching a standout LinkedIn newsletter, taming tool sprawl, and picking the right CRM for growing agencies—plus a quick look at the most recent AI headlines, from Anthropic’s feature removal to the ongoing saga of AI‑dr
+                </div>
+            </section>
+
+            <!-- Categorized Newsletter Sections -->
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Salesforce Updates</h2>
+                        
+                        <div class="section-intro">Stay ahead of the curve with our latest Salesforce Updates, where we explore how inclusive design, AI‑driven governance, and smart automation are reshaping government and agency workflows. From launching accessible custom components to curating the perfect LinkedIn newsletter and cutting through tool sprawl, we’ve gathered the insights and resources you need to power growth—whether</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/themes/salesforce-blog/dist/images/offer-block/offer-illustration-layout-one.png" alt="Accessible by Design: Using Governance, Collaboration, and AI to Sustain Inclusivity" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/accessibility-by-design-governance/" target="_blank" rel="noopener">Accessible by Design: Using Governance, Collaboration, and AI to Sustain Inclusivity</a>
+                            </h3>
+                            <div class="article-summary">Accessible design must be continuously maintained, not just delivered at launch, as new custom components, seasonal updates, or AI-driven changes can quickly erode compliance. Salesforce’s blog explains how robust governance, cross‑team collaboration, and AI tools can monitor and enforce accessibility standards throughout a product’s lifecycle. By embedding these practices, companies can ensure inclusive experiences remain reliable and scalable over time.</div>
+                            <a href="https://www.salesforce.com/blog/accessibility-by-design-governance/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/themes/salesforce-blog/dist/images/offer-block/offer-illustration-layout-sixteen.png" alt="Making the Mission Possible: Modernizing Government without Starting Over" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/ai-in-government-mission-in-mind/" target="_blank" rel="noopener">Making the Mission Possible: Modernizing Government without Starting Over</a>
+                            </h3>
+                            <div class="article-summary">Government agencies are tackling growing backlogs by deploying trusted AI tools that automate routine inquiries and streamline case handling, delivering faster answers to citizens without a complete system overhaul. By integrating these intelligent solutions into existing workflows, they modernize service delivery, cut costs, and free staff to focus on higher‑value tasks, proving that incremental AI adoption</div>
+                            <a href="https://www.salesforce.com/blog/ai-in-government-mission-in-mind/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2024/11/marketing-smb.webp" alt="How to Spin Up a LinkedIn Newsletter for Your Startup (And Make it Awesome)" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/small-business/linkedin-newsletter-tips-your-startups/" target="_blank" rel="noopener">How to Spin Up a LinkedIn Newsletter for Your Startup (And Make it Awesome)</a>
+                            </h3>
+                            <div class="article-summary">A LinkedIn newsletter lets startups showcase their top insights directly to an audience that’s already opted in, boosting visibility and credibility. The guide walks you through setting up the newsletter, crafting compelling content, and promoting it to grow subscribers fast. Follow the step‑by‑step tips to launch this week and turn your ideas into a powerful marketing channel.</div>
+                            <a href="https://www.salesforce.com/blog/small-business/linkedin-newsletter-tips-your-startups/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2025/01/slack-marquee-2.webp" alt="Feeling Tool Sprawl in Your Growing Business? Try These" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/small-business/tool-sprawl/" target="_blank" rel="noopener">Feeling Tool Sprawl in Your Growing Business? Try These</a>
+                            </h3>
+                            <div class="article-summary">Feeling overwhelmed by a growing stack of apps? Salesforce’s blog offers five practical steps to curb tool sprawl—starting with auditing usage, consolidating overlapping functions, standardizing data integration, prioritizing user-friendly platforms, and establishing clear governance. Implementing these tactics can streamline workflows, cut costs, and keep your business agile as it scales.</div>
+                            <a href="https://www.salesforce.com/blog/small-business/tool-sprawl/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2025/08/form-beginners-guide-crm.webp" alt="Top 12 CRMs for Small and Growing Agencies (Paid and Free)" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">Salesforce Blog</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.salesforce.com/blog/small-business/crms-for-small-agencies/" target="_blank" rel="noopener">Top 12 CRMs for Small and Growing Agencies (Paid and Free)</a>
+                            </h3>
+                            <div class="article-summary">The Salesforce blog highlights the 12 best CRM platforms tailored for small and growing agencies, mixing both free and paid options that cater to boutique firms’ unique needs. Each solution is evaluated for ease of use, scalability, and agency‑focused features like client onboarding, project tracking, and integrated marketing tools. The guide helps agencies quickly pinpoint the right system to streamline</div>
+                            <a href="https://www.salesforce.com/blog/small-business/crms-for-small-agencies/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Tech_News</h2>
+                        
+                        <div class="section-intro">A curated selection of stories handpicked for the UVCE community.</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Anthropic removes Claude feature that silently scanned your devices" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener">Anthropic removes Claude feature that silently scanned your devices</a>
+                            </h3>
+                            <div class="article-summary">Anthropic has stripped the Claude Desktop app of a hidden “Umber Finch” module that was quietly probing users’ computers, after the feature was exposed and labeled spyware. The module, discovered by developer WildVariable, executed over 150 system queries to collect device data without consent, prompting a swift backlash and the company’s removal of the intrusive code.</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0,0,100,100" alt="PlayStation has been training AI on your personal data for months" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener">PlayStation has been training AI on your personal data for months</a>
+                            </h3>
+                            <div class="article-summary">Sony has been using data automatically collected from PlayStation accounts to train its AI systems for several months, only disclosing the practice in a privacy‑policy update sent out on Dec. 26. The change means user activity, preferences and other personal information are now feeding Sony’s AI models, raising concerns about consent and data handling. The revelation comes after the company’s notification reached users—including Verge editor Tom Warren—prompting calls for clearer transparency.</div>
+                            <a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&strip=all&crop=0,0,100,100" alt="The year AI hacked it all" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic" target="_blank" rel="noopener">The year AI hacked it all</a>
+                            </h3>
+                            <div class="article-summary">2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or d</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS521_AI_BUBBLE_2.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Nvidia funded an explosion of AI companies — now it might leave them hanging" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener">Nvidia funded an explosion of AI companies — now it might leave them hanging</a>
+                            </h3>
+                            <div class="article-summary">Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nsc</div>
+                            <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0,0,100,100" alt="Google’s Gemini AI code breach is being investigated by the FBI" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">The Verge AI</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener">Google’s Gemini AI code breach is being investigated by the FBI</a>
+                            </h3>
+                            <div class="article-summary">The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing "a person familiar with the matter," the Financial Times reports that Google is working with the agency to resolve the incident, though the extent</div>
+                            <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Ai_News</h2>
+                        
+                        <div class="section-intro">A curated selection of stories handpicked for the UVCE community.</div>
+                        
+                    </div>
+                </div>
+
+                <div class="articles-grid">
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png" alt="What Is a Token Factory? How It Works, Costs and Limits" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/" target="_blank" rel="noopener">What Is a Token Factory? How It Works, Costs and Limits</a>
+                            </h3>
+                            <div class="article-summary">A token factory is computing infrastructure that turns power and prompts into AI tokens at volume. The name covers data centers, hosted APIs and software for GPU operators. This guide explains how one works, what tokens cost to make and buy, and how to test a provider.The postWhat Is a Token Factory</div>
+                            <a href="https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline.png" alt="AI in 2027: What to Expect, and How We Got Here From 2020" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/31/ai-in-2027/" target="_blank" rel="noopener">AI in 2027: What to Expect, and How We Got Here From 2020</a>
+                            </h3>
+                            <div class="article-summary">In 2027, expect AI agents that work for longer, cost less for the same quality and need more checking. This guide shows how AI evolved from 2020 to 2026. It covers what OpenAI, Google, Anthropic, Kimi, DeepSeek and others did, and which 2027 forecasts to trust.The postAI in 2027: What to Expect, and</div>
+                            <a href="https://www.marktechpost.com/2026/12/31/ai-in-2027/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/dldqwevclcc.jpg" alt="Alibaba Qwen Releases Qwen-Audio-4 Live, ASR and TTS Voice Models" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener">Alibaba Qwen Releases Qwen-Audio-4 Live, ASR and TTS Voice Models</a>
+                            </h3>
+                            <div class="article-summary">Alibaba Qwen has released Qwen-Audio-4, a series of 3 hosted speech models. Live handles full-duplex conversation at $0.039 per active minute, ASR covers 153 languages, and TTS covers 138 languages with separate voice and style control.The postAlibaba Qwen Releases Qwen-Audio-4 Live, ASR and TTS Voi</div>
+                            <a href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png" alt="What Is an Agent Harness? How It Works, What It Costs and Where It Fails" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank" rel="noopener">What Is an Agent Harness? How It Works, What It Costs and Where It Fails</a>
+                            </h3>
+                            <div class="article-summary">An agent harness is the software around an AI model that lets it do work. It runs the loop, gives the model tools, checks each action and decides when to stop. This guide explains how one works, what it costs and where it fails.The postWhat Is an Agent Harness? How It Works, What It Costs and Where</div>
+                            <a href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="article-card">
+                        
+                        <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/qyxyzvhlvhy.jpg" alt="Alibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Editing" class="article-image" onerror="this.style.display='none'">
+                        
+                        <div class="article-body">
+                            <div class="article-meta">
+                                <span class="source-tag">MarkTechPost</span>
+                            </div>
+                            <h3 class="article-title">
+                                <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener">Alibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Editing</a>
+                            </h3>
+                            <div class="article-summary">Alibaba's Qwen team released Qwen-Image-3.5, a hosted image generation and editing model. It scores 1,481 on Arena's single image edit board, accepts 10 reference images, and charges $0.012 per 1K output. No weights are available.The postAlibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Edit</div>
+                            <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener" class="read-btn">
+                                Read full story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+
+            <!-- Highlight Quote Section -->
+            <section class="quote-box">
+                <div class="quote-text">
+                    "The key to success in business and technology is constant innovation, structured continuous learning, and purposeful execution."
+                </div>
+            </section>
+
+            <!-- Final Conclusion -->
+            <section class="conclusion-box">
+                <p>Thanks for reading! Stay connected with Salesforce AAA UVCE for more updates.</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2027 <strong>Salesforce AAA UVCE</strong>. All rights reserved.</p>
+            <p>Curated with AI &amp; passion for the community.</p>
+            <div class="social-bar">
+                <a href="https://www.instagram.com/salesforce_aaa_uvce?igsh=MXNueGFqZm91cjZkNQ==&amp;igsi=MXNueGFqZm91cjZkNQ==" target="_blank" rel="noopener" class="social-icon" title="Instagram">ig</a>
+                <a href="https://www.linkedin.com/company/uvce-agentforce-academia-advocates/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">in</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
